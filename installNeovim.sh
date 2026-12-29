@@ -1,7 +1,14 @@
 #!/bin/bash
-# Instalacion para ubuntu
 
-sudo apt install neovim
+echo "Install Neovim for Ubuntu\n"
+
+if command -v nvim >/dev/null 2>&1; then
+    echo "[+] Neovim already installed"
+else
+    echo -e "[+] Neovim not installed\n\tInstalling"
+
+fi
+    sudo apt install neovim
 
 # verifica que quedo instalado
 
@@ -14,13 +21,15 @@ nvim --version
 
 
 # Verifica el archivo
-
+echo -e "\n[+] File weight:\n"
 du -sh /usr/bin/nvim     # ~10 MB, sin dependencias gráficas
 
 
 # instalacion de paquetes completa
 
-sudo apt install gcc make ripgrep tree-sitter-cli
+echo -e "\n[+] Installing libraries:\n"
+
+sudo apt install tree gcc make ripgrep tree-sitter-cli
 
 # si no instala tree-sitter-cli usa esta instalacion:
 #
@@ -33,9 +42,9 @@ sudo apt install gcc make ripgrep tree-sitter-cli
 #   sudo npm install -g tree-sitter-cli
 
 # Instalamos la fuente nerfont necesaria: JetBrainsMono
-
+echo -e "[+] Installing JetBrainsMono fonts"
 mkdir -p ~/.local/share/fonts
-
+ls ~/.local/share/fonts/
 # Descarga el archivo zip de la última versión
 
 curl -LO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
@@ -60,6 +69,7 @@ rm -rf ~/.local/share/nvim
 
 # Instalamos NVChad
 
+echo -e "[+] Installing NvChad"
 git clone https://github.com/NvChad/starter ~/.config/nvim && nvim
 
 # Borramos los archivos de .git
@@ -68,8 +78,9 @@ sudo rm -r ~/.config/nvim/.git
 
 # deberia mostrar el tree completo:
 
+echo -e "[+] Neovim Tree"
+
 tree ~/.config/nvim/
 
 
-
-echo "Abre nvim y ejecuta :MasonInstallAll y :TSInstall all"
+echo "Abre nvim y ejecuta :MasonInstallAll y :TSInstallAll"
