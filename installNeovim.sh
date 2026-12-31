@@ -84,3 +84,20 @@ tree ~/.config/nvim/
 
 
 echo "Abre nvim y ejecuta :MasonInstallAll y :TSInstallAll"
+
+
+# ##   Colocar el plugin para markdon en lua aqui 
+
+# ~/.config/nvim/lua/plugins/markdown.lua
+# abre nvim y ejecuta
+
+:Lazy sync
+:TSInstall markdown markdown_inline
+
+# salir y volver a entrar
+
+# abre un file.md y ejecuta
+
+:RenderMarkdown enable
+
+
